@@ -1,0 +1,46 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+
+model User {
+  id              Int      @id @default(autoincrement())
+  firstName       String
+  lastName        String
+  email           String   @unique
+  otp             String?
+  otpExpiresAt    Int?
+  isVerified      Boolean  @default(false)
+  createdAt       Int      @default(dbgenerated("(unixepoch())"))
+
+  profile         AuditorProfile?
+  certifications  Certification[]
+}
+
+model AuditorProfile {
+  id                       Int    @id @default(autoincrement())
+  userId                   Int    @unique
+  primaryAuditSector       String
+  specializedAuditArea     String
+  jurisdictions            String
+  independenceDeclaration  Boolean @default(true)
+  createdAt                Int     @default(dbgenerated("(unixepoch())"))
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Certification {
+  id                   Int    @id @default(autoincrement())
+  userId               Int
+  type                 String
+  licenseNumber        String
+  yearOfQualification  Int
+
+  user User @relation(fields: [userId], references: [id])
+}
