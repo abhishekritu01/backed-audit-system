@@ -8,7 +8,7 @@ import {
 const router = Router();
 
 router.post("/complete", completeProfile);
-router.get("/", getAllProfiles);        // keep this ABOVE :email
+router.get("/", getAllProfiles);   
 router.get("/:email", getProfileByEmail);
 
 export default router;
